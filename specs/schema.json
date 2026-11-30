@@ -1252,6 +1252,18 @@
             "deprecationReason": null
           },
           {
+            "name": "EMAIL_LOGIN_EIGHT_DIGIT_CODES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EMAIL_LOGIN_UNANSWERED_PAUSE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE",
             "description": null,
             "isDeprecated": false,
@@ -7971,6 +7983,144 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "CloudAgentTaskPublish",
+        "description": "The agent's offer to publish its workspace as a GitHub repository and a Railway service, and how its publish went.",
+        "fields": [
+          {
+            "name": "error",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "name",
+            "description": "The repository and service name the agent asked for; the agent's own name when absent.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "private",
+            "description": "Whether the repository is created private.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "repo",
+            "description": "The repository, as owner/name, once published.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "serviceId",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "ID",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "serviceName",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "status",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CloudAgentTaskPublishStatus",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "CloudAgentTaskPublishStatus",
+        "description": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "FAILED",
+            "description": "The last publish failed; `error` says why.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "OFFERED",
+            "description": "The agent offered to publish its workspace and it hasn't been published since. Publish it with cloudAgentTaskPublish.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PUBLISHED",
+            "description": "Published: the repository exists and the service was created, and its first deploy started.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PUBLISHING",
+            "description": "A publish is running.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
         "kind": "INPUT_OBJECT",
         "name": "CloudAgentTaskRespondInput",
         "description": null,
@@ -8222,6 +8372,18 @@
             "type": {
               "kind": "OBJECT",
               "name": "CloudAgentTaskProgress",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "publish",
+            "description": "The agent's offer to publish its workspace, made with its publish-workspace tool, and how the publish went. Null when it made none.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "CloudAgentTaskPublish",
               "ofType": null
             },
             "isDeprecated": false,
@@ -21824,6 +21986,16 @@
                 "defaultValue": null
               },
               {
+                "name": "prompt",
+                "description": "What the fork is being made to do (the first message it will be sent). With sessionId, the carried chat is named for it instead of the source's title marked as a fork.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
                 "name": "sessionId",
                 "description": "The harness's session id of the chat to carry over.",
                 "type": {
@@ -22118,6 +22290,37 @@
               "name": null,
               "ofType": {
                 "name": "CloudAgentTaskHandle",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cloudAgentTaskPublish",
+            "description": "Publish what the task's agent offered to publish (see cloudAgentTask's `publish`): create a GitHub repository owned by the caller, push the agent's workspace to it, create the Railway service the agent configured, and deploy. The same as the Publish button in the agent's chat. Returns once the publish has started; poll cloudAgentTask's `publish` for the outcome.",
+            "args": [
+              {
+                "name": "taskId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CloudAgentTaskPublish",
                 "kind": "OBJECT",
                 "ofType": null
               }
@@ -35138,6 +35341,18 @@
           },
           {
             "name": "EMAIL_FORWARDING_KILLSWITCH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EMAIL_LOGIN_EIGHT_DIGIT_CODES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EMAIL_LOGIN_UNANSWERED_PAUSE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
