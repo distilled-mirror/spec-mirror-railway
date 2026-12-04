@@ -971,6 +971,12 @@
             "deprecationReason": null
           },
           {
+            "name": "LOCAL_AGENT_EXPRESS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "MAGIC_CONFIG",
             "description": null,
             "isDeprecated": false,
@@ -1014,6 +1020,12 @@
           },
           {
             "name": "VM_STORAGE_TRACES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "WEBSITES",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1527,6 +1539,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RESTORE_BACKUP_INTO_NEW_SERVICE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "TRACING_AUTO_INSTRUMENTATION",
             "description": null,
             "isDeprecated": false,
@@ -1539,43 +1557,13 @@
             "deprecationReason": null
           },
           {
-            "name": "VM_CRON",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "VM_NEW_SERVICES",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "VM_PRE_DEPLOY",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "VM_VOLUMES",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "VOLUME_AUTO_GROW",
+            "name": "VM_CONFORMANCE_PROJECT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
           },
           {
             "name": "VULN_PATCH_VOLUME_GROW",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "WEBSITES",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1617,6 +1605,12 @@
           },
           {
             "name": "USE_DEPLOYMENT_VMS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VM_CONFORMANCE_SERVICE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -6127,6 +6121,121 @@
       },
       {
         "kind": "OBJECT",
+        "name": "CloudAgentGithubAccess",
+        "description": "Whether the agent's owner can make a GitHub write from the chat, and when not, what to fix on GitHub.",
+        "fields": [
+          {
+            "name": "action",
+            "description": "create_repo | push | open_pr.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "ask",
+            "description": "For org_owner_required, what an owner is asked to do: install | add_repo | update_permissions | unsuspend | grant_push.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "fixUrl",
+            "description": "The page on GitHub that fixes it, always on github.com. Null for github_not_linked (the dashboard's connect flow fixes it) and when only an owner's settings would.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "kind",
+            "description": "Why not: github_not_linked | sso_required | app_not_installed | app_suspended | repo_not_granted | missing_permission | org_owner_required. Null when ok, or when GitHub refused for a reason none of these name.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "login",
+            "description": "The owner's own GitHub login, when one is linked.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "ok",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "owner",
+            "description": "The GitHub account the write targets.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "repo",
+            "description": "`owner/name`; null for a repository not created yet.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "CloudAgentRepository",
         "description": null,
         "fields": [
@@ -6165,6 +6274,89 @@
         ],
         "inputFields": null,
         "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "CloudAgentScratchpadCreateInput",
+        "description": null,
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "agentDefinition",
+            "description": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "contextKeys",
+            "description": null,
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "NON_NULL",
+                "ofType": {
+                  "name": "String",
+                  "kind": "SCALAR",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "namePrompt",
+            "description": "Without a name: the prompt to name the Scratchpad from. The create answers with a random name, and the project is renamed a moment later; the random name stays when none can be made.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "source",
+            "description": null,
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "CloudAgentSourceInput",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "workspaceId",
+            "description": null,
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
         "enumValues": null,
         "possibleTypes": null
       },
@@ -6248,6 +6440,18 @@
           {
             "name": "sessionName",
             "description": "Durable console session name the harness ran inside. Null on older VMs that don't report it.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "source",
+            "description": "Who did this session's work when it wasn't the harness: local-agent, a Local Agent's turns imported into the transcript. Null for the harness's own sessions.",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -6430,6 +6634,16 @@
             "defaultValue": null
           },
           {
+            "name": "source",
+            "description": "Who did the session's work when it wasn't the harness: local-agent. Kept only from a member with LOCAL_AGENT_EXPRESS.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "state",
             "description": null,
             "type": {
@@ -6516,6 +6730,42 @@
             "deprecationReason": null
           },
           {
+            "name": "failure",
+            "description": "With status FAILED: why the repository isn't in the agent's workspace, and the next step, in words for the person and the agent. Null otherwise, and once the agent's git has reached the repository since (it cloned or fetched it itself).",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "failureKind",
+            "description": "With failure: its cause, access | dns | timeout | other. access is fixed on GitHub (githubAccess says what to fix, when it could be told); the rest by asking the agent to clone it again.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "githubAccess",
+            "description": "With failureKind access: what to fix on GitHub, as the owner's GitHub answered when the clone failed. The card re-checks it (cloudAgentGithubAccess, action CLONE).",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "CloudAgentGithubAccess",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "repo",
             "description": "owner/repo.",
             "args": [],
@@ -6565,7 +6815,7 @@
           },
           {
             "name": "status",
-            "description": "Clone progress. Failed never blocks the agent; only CLONING should hold a launch.",
+            "description": "Clone progress. Failed never blocks the agent; only CLONING should hold a launch. Null while a first Ship is creating the repository's service (its outcome is cloudAgentShipState).",
             "args": [],
             "type": {
               "kind": "ENUM",
@@ -8136,6 +8386,18 @@
           {
             "name": "error",
             "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "fixUrl",
+            "description": "With FAILED: a page on github.com that fixes it, when one does (the Railway GitHub app's installation or repository access, the account's email settings). Retrying won't help until it's fixed there.",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -22207,7 +22469,7 @@
           },
           {
             "name": "cloudAgentHarnessToken",
-            "description": "Mint a short-lived (5m) JWT for the agent's harness WebSocket (see agentWsUrl). The in-VM gate verifies signature/exp/aud and pins it to this agent. Mint one per dial; the token only has to survive the upgrade.",
+            "description": "A token for the agent's harness gate: its WebSocket (see agentWsUrl) and its HTTP endpoints on the same host. It is valid for 5 minutes, and any request made before then can reuse it.",
             "args": [
               {
                 "name": "environmentId",
@@ -22285,6 +22547,78 @@
               "ofType": {
                 "name": "Boolean",
                 "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cloudAgentScratchpadCreate",
+            "description": "Create an agent in a workspace's Scratchpad.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "CloudAgentScratchpadCreateInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CloudAgent",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "cloudAgentScratchpadPromote",
+            "description": "Promote a draft to a workspace project without deploying it.",
+            "args": [
+              {
+                "name": "id",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "name",
+                "description": "Optional project name to apply when creating the project.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "CloudAgent",
+                "kind": "OBJECT",
                 "ofType": null
               }
             },
@@ -29927,6 +30261,16 @@
             "name": "volumeInstanceBackupRestore",
             "description": "Restore a volume instance from a backup",
             "args": [
+              {
+                "name": "destination",
+                "description": "Where the backup is restored. Defaults to IN_PLACE.",
+                "type": {
+                  "kind": "ENUM",
+                  "name": "VolumeInstanceBackupRestoreDestination",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
               {
                 "name": "replicaServiceIds",
                 "description": "Optional: for HA cluster restores, service IDs of replicas that should also receive the backup",
@@ -38494,6 +38838,22 @@
             "deprecationReason": null
           },
           {
+            "name": "isScratchpad",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "isTempProject",
             "description": null,
             "args": [],
@@ -46515,7 +46875,7 @@
           },
           {
             "name": "myCloudAgents",
-            "description": "Cloud agents you own, across every project and environment you can reach. Answers \"where are my agents\" in one request; `cloudAgents` needs one call per environment. Machine fields (`status`, `domain`, `domains`) read the last observed state in batched queries, so selecting them across many environments is fine.",
+            "description": "Cloud agents you own, across every project and environment you can reach. The dashboard can also request workspace Scratchpad agents. Answers \"where are my agents\" in one request; `cloudAgents` needs one call per environment. Machine fields (`status`, `domain`, `domains`) read the last observed state in batched queries, so selecting them across many environments is fine.",
             "args": [
               {
                 "name": "archived",
@@ -72729,6 +73089,29 @@
         "inputFields": null,
         "interfaces": [],
         "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "VolumeInstanceBackupRestoreDestination",
+        "description": "Where a backup is restored. IN_PLACE: a staged change swaps the restored volume onto the service the backup came from. NEW_SERVICE: a copy of that service is staged in the same environment with the restored volume, and the source service is not changed.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "IN_PLACE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NEW_SERVICE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
         "possibleTypes": null
       },
       {
