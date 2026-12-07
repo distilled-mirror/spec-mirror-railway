@@ -1527,12 +1527,6 @@
         "interfaces": null,
         "enumValues": [
           {
-            "name": "HA_ETCD_ROOT_PASSWORD",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "LEGACY_CONFIG_AS_CODE",
             "description": null,
             "isDeprecated": false,
