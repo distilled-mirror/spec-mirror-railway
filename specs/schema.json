@@ -983,6 +983,12 @@
             "deprecationReason": null
           },
           {
+            "name": "PREVIEW_DATABASE_ENGINES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "PRIORITY_BOARDING",
             "description": null,
             "isDeprecated": false,
@@ -1008,6 +1014,12 @@
           },
           {
             "name": "TRACING",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "USAGE_ATTRIBUTION",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1210,12 +1222,6 @@
             "deprecationReason": null
           },
           {
-            "name": "EMAIL_LOGIN_EIGHT_DIGIT_CODES",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "EMAIL_LOGIN_UNANSWERED_PAUSE",
             "description": null,
             "isDeprecated": false,
@@ -1361,6 +1367,12 @@
           },
           {
             "name": "RADAR_SIGNUP_ENFORCE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RAILQL_ROLLOUT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1533,6 +1545,12 @@
             "deprecationReason": null
           },
           {
+            "name": "OTEL_METRICS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "PLACEHOLDER",
             "description": null,
             "isDeprecated": false,
@@ -1558,12 +1576,6 @@
           },
           {
             "name": "VM_CONFORMANCE_PROJECT",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "VULN_PATCH_VOLUME_GROW",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -4422,6 +4434,161 @@
               "name": null,
               "ofType": {
                 "name": "JSON",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "ChangelogEntry",
+        "description": "A published Railway product changelog entry.",
+        "fields": [
+          {
+            "name": "content",
+            "description": "Full Markdown body of the changelog entry (populated on changelogEntry).",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "description",
+            "description": "Short summary of the changelog entry.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": "Stable CMS ID for the changelog entry.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "number",
+            "description": "Optional issue number for the changelog entry.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "previewImageUrl",
+            "description": "Optional preview image URL.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "publishedAt",
+            "description": "When the changelog entry was published.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "slug",
+            "description": "URL slug of the changelog entry.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "title",
+            "description": "Title of the changelog entry.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "updatedAt",
+            "description": "When the changelog entry was last updated.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "DateTime",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "url",
+            "description": "Public URL of the changelog entry on railway.com.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
                 "kind": "SCALAR",
                 "ofType": null
               }
@@ -35889,12 +36056,6 @@
             "deprecationReason": null
           },
           {
-            "name": "EMAIL_LOGIN_EIGHT_DIGIT_CODES",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "EMAIL_LOGIN_UNANSWERED_PAUSE",
             "description": null,
             "isDeprecated": false,
@@ -36040,6 +36201,12 @@
           },
           {
             "name": "RADAR_SIGNUP_ENFORCE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RAILQL_ROLLOUT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -43661,6 +43828,78 @@
                 "kind": "OBJECT",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "changelogEntries",
+            "description": "List published Railway changelog entries newest first, optionally filtered by a search query.",
+            "args": [
+              {
+                "name": "limit",
+                "description": "Maximum number of entries to return (1–50, default 20).",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "query",
+                "description": "Optional search term matched against entry titles, descriptions, and content.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "ChangelogEntry",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "changelogEntry",
+            "description": "Fetch a single published Railway changelog entry by slug, including its Markdown content.",
+            "args": [
+              {
+                "name": "slug",
+                "description": "The changelog entry slug.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ChangelogEntry",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
