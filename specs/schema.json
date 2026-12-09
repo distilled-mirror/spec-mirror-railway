@@ -1384,6 +1384,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RESTRICTED_SOURCE_REUSE_ENFORCE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RESTRICTION_ABUSE_QUEUE",
             "description": null,
             "isDeprecated": false,
@@ -10717,6 +10723,18 @@
             "type": {
               "kind": "OBJECT",
               "name": "PlanLimitOverride",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "previousBillingPeriod",
+            "description": "The billing period before the current one. Null when there is none, such as during a trial or the first period of a subscription.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "BillingPeriod",
               "ofType": null
             },
             "isDeprecated": false,
@@ -26063,7 +26081,7 @@
           },
           {
             "name": "projectDelete",
-            "description": "Deletes a project.",
+            "description": "Deletes a project immediately, with no way to undo. Prefer projectScheduleDelete, which can be cancelled during a 48 hour grace period.",
             "args": [
               {
                 "name": "id",
@@ -36213,6 +36231,12 @@
           },
           {
             "name": "RELAY_SPEND_RESERVATION_KILLSWITCH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RESTRICTED_SOURCE_REUSE_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -48648,7 +48672,7 @@
           },
           {
             "name": "railqlQuery",
-            "description": "Evaluates a RailQL expression over an environment. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A caller without RailQL gets `RAILQL_NOT_ENABLED`",
+            "description": "Evaluates a RailQL expression over exactly one of an environment or a workspace. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A caller without RailQL gets `RAILQL_NOT_ENABLED`",
             "args": [
               {
                 "name": "endDate",
@@ -48662,15 +48686,11 @@
               },
               {
                 "name": "environmentId",
-                "description": null,
+                "description": "An environment, for its metrics, logs and traces",
                 "type": {
-                  "kind": "NON_NULL",
-                  "name": null,
-                  "ofType": {
-                    "name": "String",
-                    "kind": "SCALAR",
-                    "ofType": null
-                  }
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
                 },
                 "defaultValue": null
               },
@@ -48686,7 +48706,7 @@
               },
               {
                 "name": "query",
-                "description": "The expression, e.g. `metric railway.cpu.time{service=api} | sum | rate`",
+                "description": "The expression, e.g. `metric railway.cpu.time{service=api} | sum | rate`, or for usage `metric railway.usage.cost | sum by project`",
                 "type": {
                   "kind": "NON_NULL",
                   "name": null,
@@ -48724,10 +48744,20 @@
               },
               {
                 "name": "stepSeconds",
-                "description": "The step; defaults to about 300 points over the range, never under 30 s. 0 is one step spanning the range: one value per series",
+                "description": "The step; defaults to about 300 points over the range, never under 30 s, or 15 minutes for usage. 0 is one step spanning the range: one value per series",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "workspaceId",
+                "description": "A workspace, for its usage. Needs the admin role",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
                   "ofType": null
                 },
                 "defaultValue": null
@@ -48747,19 +48777,25 @@
           },
           {
             "name": "railqlSchema",
-            "description": "The metrics and event sources a RailQL query against this environment may reference",
+            "description": "The metrics and event sources a RailQL query may reference, for exactly one of an environment or a workspace",
             "args": [
               {
                 "name": "environmentId",
-                "description": null,
+                "description": "An environment, for its metrics, logs and traces",
                 "type": {
-                  "kind": "NON_NULL",
-                  "name": null,
-                  "ofType": {
-                    "name": "String",
-                    "kind": "SCALAR",
-                    "ofType": null
-                  }
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "workspaceId",
+                "description": "A workspace, for its usage. Needs the admin role",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
                 },
                 "defaultValue": null
               }
@@ -48778,19 +48814,15 @@
           },
           {
             "name": "railqlValidate",
-            "description": "Compiles a RailQL query and resolves its names without running it. Problems with the query come back in `diagnostics`, not as an error",
+            "description": "Compiles a RailQL query against exactly one of an environment or a workspace, and resolves its names without running it. Problems with the query come back in `diagnostics`, not as an error",
             "args": [
               {
                 "name": "environmentId",
-                "description": null,
+                "description": "An environment, for its metrics, logs and traces",
                 "type": {
-                  "kind": "NON_NULL",
-                  "name": null,
-                  "ofType": {
-                    "name": "String",
-                    "kind": "SCALAR",
-                    "ofType": null
-                  }
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
                 },
                 "defaultValue": null
               },
@@ -48805,6 +48837,16 @@
                     "kind": "SCALAR",
                     "ofType": null
                   }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "workspaceId",
+                "description": "A workspace, for its usage. Needs the admin role",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
                 },
                 "defaultValue": null
               }
@@ -55411,7 +55453,7 @@
         "fields": [
           {
             "name": "display",
-            "description": "The value as a human name: a `service`, `peer` or `volume` id's name, a `deployment` id's label (its image, CLI message or commit message), a `replica` id's region; null when the value already reads as is",
+            "description": "The value as a human name: a `service`, `peer`, `volume`, `project`, `agent` or `automation` id's name, a `user` id's name or email, a `deployment` id's label (its image, CLI message or commit message), a `replica` id's region; null when the value already reads as is",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -56193,7 +56235,7 @@
       {
         "kind": "OBJECT",
         "name": "RailqlSchema",
-        "description": "Everything a RailQL query against an environment may reference. Label values and attribute keys are not part of it; they come from their own queries.",
+        "description": "Everything a RailQL query against a scope may reference. Label values and attribute keys are not part of it; they come from their own queries.",
         "fields": [
           {
             "name": "events",
@@ -61624,6 +61666,18 @@
             "deprecationReason": null
           },
           {
+            "name": "healthcheckPort",
+            "description": "Port for TCP healthchecks; null probes the service port.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "healthcheckTimeout",
             "description": null,
             "args": [],
@@ -62422,6 +62476,16 @@
             "type": {
               "kind": "SCALAR",
               "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "healthcheckPort",
+            "description": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
               "ofType": null
             },
             "defaultValue": null
