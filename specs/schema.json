@@ -947,6 +947,12 @@
             "deprecationReason": null
           },
           {
+            "name": "AGENT_PROPOSE_AGENT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "CLEARANCE",
             "description": null,
             "isDeprecated": false,
@@ -1001,6 +1007,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RAILQL_TOPK",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RAILWAY_AGENT_DASHBOARD",
             "description": null,
             "isDeprecated": false,
@@ -1032,12 +1044,6 @@
           },
           {
             "name": "VM_STORAGE_TRACES",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "WEBSITES",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1103,12 +1109,6 @@
           },
           {
             "name": "AUTOMATION_PR_TRIGGER_WEBHOOK",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "BLOCK_TRIAL_RESTRICTION_APPEALS",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -21996,7 +21996,7 @@
               },
               {
                 "name": "redeployDependents",
-                "description": null,
+                "description": "Redeploy the services whose variables reference this bucket, so they start using the new credentials. Defaults to true, because a service keeps the revoked key until it is redeployed. Pass false to redeploy them yourself.",
                 "type": {
                   "kind": "SCALAR",
                   "name": "Boolean",
@@ -35960,12 +35960,6 @@
             "deprecationReason": null
           },
           {
-            "name": "BLOCK_TRIAL_RESTRICTION_APPEALS",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "BUILD_DEPLOY_QUEUE_V2",
             "description": null,
             "isDeprecated": false,
@@ -39936,6 +39930,16 @@
               }
             },
             "defaultValue": null
+          },
+          {
+            "name": "kind",
+            "description": "Creates the repo's service as a Website when WEBSITE. Null for ordinary services.",
+            "type": {
+              "kind": "ENUM",
+              "name": "ServiceKind",
+              "ofType": null
+            },
+            "defaultValue": null
           }
         ],
         "interfaces": null,
@@ -42521,7 +42525,25 @@
         "interfaces": null,
         "enumValues": [
           {
+            "name": "AGENT_TOKEN_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "BACKUP_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CLOUD_AGENT_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CONTAINER_USAGE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -42558,6 +42580,30 @@
           },
           {
             "name": "NETWORK_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "OBJECT_STORAGE_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SANDBOX_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "STORAGE_USAGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VM_USAGE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -48706,7 +48752,7 @@
               },
               {
                 "name": "query",
-                "description": "The expression, e.g. `metric railway.cpu.time{service=api} | sum | rate`, or for usage `metric railway.usage.cost | sum by project`",
+                "description": "The expression, e.g. `metric railway.cpu.time{service=api} | sum | rate`, or for usage `metric railway.cost | sum by project`",
                 "type": {
                   "kind": "NON_NULL",
                   "name": null,
@@ -56457,7 +56503,7 @@
           },
           {
             "name": "series",
-            "description": null,
+            "description": "Series that differ only in the ranked keys of the query's last ranked grouping come in rank order, Other last",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -59454,6 +59500,16 @@
             "defaultValue": null
           },
           {
+            "name": "image",
+            "description": "Boot from an image in an external registry (e.g. python:3.12-slim). Mutually exclusive with template and sourceSandboxId.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "networkIsolation",
             "description": "Network access for the sandbox. Defaults to ISOLATED (no private network access). Public domains require PRIVATE to be selected explicitly.",
             "type": {
@@ -59492,6 +59548,16 @@
             "defaultValue": null
           },
           {
+            "name": "registryCredentials",
+            "description": "Credentials to pull a private image. Only valid with image.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "RegistryCredentialsInput",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
             "name": "resources",
             "description": "Creation-time CPU and memory, including for forks and checkpoint restores. Each omitted or null field uses the workspace's sandbox default; explicit values must not exceed its independent VM maximum.",
             "type": {
@@ -59503,7 +59569,7 @@
           },
           {
             "name": "sourceSandboxId",
-            "description": "Fork an existing running sandbox in this environment. Mutually exclusive with template.",
+            "description": "Fork an existing running sandbox in this environment. Mutually exclusive with template and image.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -62061,6 +62127,22 @@
               "kind": "SCALAR",
               "name": "String",
               "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "usesConfigAsCode",
+            "description": "Whether this instance still uses Config as Code: it has a config file path, or a deploy has read a repo config file. Setting railwayConfigFile to an empty string ends it.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
