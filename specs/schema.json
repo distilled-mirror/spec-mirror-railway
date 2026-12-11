@@ -947,7 +947,7 @@
             "deprecationReason": null
           },
           {
-            "name": "AGENT_PROPOSE_AGENT",
+            "name": "AGENT_IAC_BACKBONE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1026,12 +1026,6 @@
           },
           {
             "name": "TRACING",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "USAGE_ATTRIBUTION",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -55818,6 +55812,77 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "RailqlRanking",
+        "description": "How one ranked grouping (`by top 10 service`) chose its groups: exactly, or from a bounded summary of its Source",
+        "fields": [
+          {
+            "name": "bound",
+            "description": "When not exact, in the unit of the score: no group folded into Other scores more than this above a group kept; null when exact",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "end",
+            "description": "Exclusive end offset of the ranked grouping in the query string, in UTF-16 code units",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "exact",
+            "description": "Whether the groups kept are certainly the highest scoring ones",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "start",
+            "description": "Inclusive start offset of the ranked grouping in the query string, in UTF-16 code units",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Int",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "UNION",
         "name": "RailqlResult",
         "description": null,
@@ -56407,6 +56472,30 @@
             "deprecationReason": null
           },
           {
+            "name": "other",
+            "description": "Labels whose value is Other: the series folds together every group a ranked grouping (`by top 10 service`) left out. They are not in `labels`, so an Other series and one that lacks the label are told apart.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "values",
             "description": "Aligned to the result's timestamps; null is a gap; a number, or for a Histogram a distribution {type: \"exponential\", count, sum, min, max, scale, factor, zeroThreshold, zeroCount, positive, negative} (bucket i covers (factor·2^(i/2^scale), factor·2^((i+1)/2^scale)], positive and negative values apart, [index, count] pairs) or {type: \"explicit\", count, sum, min, max, bounds, counts} (bucket i covers (bounds[i-1], bounds[i]]); sum, min and max are null when unknown",
             "args": [],
@@ -56496,6 +56585,30 @@
                 "name": "DateTime",
                 "kind": "SCALAR",
                 "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "rankings",
+            "description": "One per ranked grouping, in the order they appear in the query; empty without one",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "RailqlRanking",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
               }
             },
             "isDeprecated": false,
@@ -59301,6 +59414,18 @@
             "deprecationReason": null
           },
           {
+            "name": "failureReason",
+            "description": "Why the sandbox failed. Null unless it failed; an image pull failure stays reported after the sandbox is destroyed.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "SandboxFailureReason",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "id",
             "description": null,
             "args": [],
@@ -59323,6 +59448,18 @@
             "type": {
               "kind": "SCALAR",
               "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "image",
+            "description": "The external registry image the sandbox booted from, as given at create (lowercased). Forks and checkpoint restores of it report null. Null for any other boot source.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
               "ofType": null
             },
             "isDeprecated": false,
@@ -59785,6 +59922,65 @@
         "inputFields": null,
         "interfaces": [],
         "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "SandboxFailureReason",
+        "description": "Why a sandbox failed.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "IMAGE_BAD_IMAGE",
+            "description": "The image could not be unpacked.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_FORBIDDEN",
+            "description": "The credentials cannot pull this image.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_INVALID",
+            "description": "The image reference is invalid.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_NOT_FOUND",
+            "description": "The image or tag does not exist.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_TOO_LARGE",
+            "description": "The image is larger than allowed.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_UNAUTHORIZED",
+            "description": "The registry needs credentials, or rejected the ones given.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "IMAGE_UNSUPPORTED",
+            "description": "The image is in a format or for a platform sandboxes cannot run.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UNKNOWN",
+            "description": "Any other failure.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
         "possibleTypes": null
       },
       {
