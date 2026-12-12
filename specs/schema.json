@@ -3594,6 +3594,18 @@
         "description": null,
         "fields": [
           {
+            "name": "isAccessSuspended",
+            "description": "True while every request to this bucket is refused because its workspace is suspended: a cancelled or unpaid subscription, a hard usage limit reached, or trial or plan credit used up. Null when it cannot be told.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "objectCount",
             "description": null,
             "args": [],
@@ -6627,18 +6639,6 @@
             "deprecationReason": null
           },
           {
-            "name": "source",
-            "description": "Who did this session's work when it wasn't the harness: local-agent, a Local Agent's turns imported into the transcript. Null for the harness's own sessions.",
-            "args": [],
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "state",
             "description": "One of: unknown, working, waiting, idle, failed, done.",
             "args": [],
@@ -6803,16 +6803,6 @@
           {
             "name": "sessionName",
             "description": null,
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
-            },
-            "defaultValue": null
-          },
-          {
-            "name": "source",
-            "description": "Who did the session's work when it wasn't the harness: local-agent. Kept only from a member with the agent dashboard.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
