@@ -953,6 +953,12 @@
             "deprecationReason": null
           },
           {
+            "name": "AUTOMATION_TEMPLATES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "CLEARANCE",
             "description": null,
             "isDeprecated": false,
@@ -984,12 +990,6 @@
           },
           {
             "name": "MAGIC_CONFIG",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "PREVIEW_DATABASE_ENGINES",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1234,7 +1234,19 @@
             "deprecationReason": null
           },
           {
+            "name": "ENVIRONMENT_PATCH_PRUNE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "LIVENESS_DEFAULT_ON",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1360,7 +1372,31 @@
             "deprecationReason": null
           },
           {
+            "name": "RAILQL_GET_LOGS_NUDGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RAILQL_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_FREE_PLAN_DEFAULT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_HOBBY_PLAN_DEFAULT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_PRO_PLAN_DEFAULT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1373,6 +1409,12 @@
           },
           {
             "name": "RESTRICTED_SOURCE_REUSE_ENFORCE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RESTRICTED_WORKSPACE_API_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1457,6 +1499,12 @@
           },
           {
             "name": "STRIPE_WEBHOOK_DISPUTE_CANCELLATION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -6425,6 +6473,49 @@
       },
       {
         "kind": "OBJECT",
+        "name": "CloudAgentOutputName",
+        "description": "The name of one output of a chat: a turn that put something out, named once by what it did.",
+        "fields": [
+          {
+            "name": "name",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "turnKey",
+            "description": "The key of the message that started the turn, as the agent's history gives it.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "CloudAgentRepository",
         "description": null,
         "fields": [
@@ -6589,6 +6680,18 @@
           {
             "name": "latestPrompt",
             "description": "The session's latest prompt, truncated for display. Null if none was reported or you can't manage this agent.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "name",
+            "description": "The session's name: the title its owner set, else its first generated title, which later prompts don't change (title follows the latest prompt). Falls back to title. Null until either exists or if you can't manage this agent.",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -11893,6 +11996,16 @@
                 "kind": "SCALAR",
                 "ofType": null
               }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "readOnly",
+            "description": "Act on the database's read-only credential (the `READONLY_` variables) instead of the read and write one: adds it where the database has none, and gives it a new password where it has one. Either way the database redeploys; an HA cluster restarts its members one at a time and the call returns before that ends (`rotationInProgress`).",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
             },
             "defaultValue": null
           },
@@ -21979,6 +22092,16 @@
                 "defaultValue": null
               },
               {
+                "name": "readOnly",
+                "description": "Reset the bucket's read-only credentials instead and leave its own credentials alone; only the services that reference the read-only credentials are redeployed. On a bucket that has no read-only credentials yet, this creates them in every environment of the bucket.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
                 "name": "redeployDependents",
                 "description": "Redeploy the services whose variables reference this bucket, so they start using the new credentials. Defaults to true, because a service keeps the revoked key until it is redeployed. Pass false to redeploy them yourself.",
                 "type": {
@@ -22751,6 +22874,113 @@
             "deprecationReason": null
           },
           {
+            "name": "cloudAgentOutputName",
+            "description": "Name one output of a chat (a turn that puts something out) once, by what the turn does: from what it asked, the agent's plan and, once done, its reply. A turn already named keeps its name. Null when nothing usable came of it. Requires permission to manage the agent.",
+            "args": [
+              {
+                "name": "ask",
+                "description": "What that message asked; empty for a turn no person started.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "chatName",
+                "description": "The chat's name, to make a vague ask specific.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "cloudAgentId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "ID",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "plan",
+                "description": "The steps the agent planned for the turn.",
+                "type": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "name": null,
+                    "kind": "NON_NULL",
+                    "ofType": {
+                      "name": "String",
+                      "kind": "SCALAR",
+                      "ofType": null
+                    }
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "reply",
+                "description": "What the agent said once the turn was done; none while it works.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "sessionId",
+                "description": "The harness's session id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "turnKey",
+                "description": "The key of the message that started the turn, as the agent's history gives it.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "cloudAgentScratchpadCreate",
             "description": "Create an agent in a workspace's Scratchpad.",
             "args": [
@@ -23238,7 +23468,7 @@
           },
           {
             "name": "customDomainIssueCertificate",
-            "description": "Issues a new certificate",
+            "description": "Requests a new certificate for a custom domain. Refused while the current certificate is valid for more than 30 days, and within 15 minutes of the previous request for the domain.",
             "args": [
               {
                 "name": "id",
@@ -27621,6 +27851,45 @@
             },
             "isDeprecated": true,
             "deprecationReason": "Use sandbox.exec() in the Railway SDK or `railway sandbox exec` in the CLI."
+          },
+          {
+            "name": "sandboxFork",
+            "description": "Copy a running sandbox count times from one moment: its disk is captured once and every copy boots from that capture. Nothing is saved, and the source keeps running. Returns once the copies exist; each reports its own status and failureReason.",
+            "args": [
+              {
+                "name": "input",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "SandboxForkInput",
+                    "kind": "INPUT_OBJECT",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "Sandbox",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
           },
           {
             "name": "sandboxHeartbeat",
@@ -36076,7 +36345,19 @@
             "deprecationReason": null
           },
           {
+            "name": "ENVIRONMENT_PATCH_PRUNE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "KAFKA_EPHEMERAL_ENVIRONMENT_UPDATES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "LIVENESS_DEFAULT_ON",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -36202,7 +36483,31 @@
             "deprecationReason": null
           },
           {
+            "name": "RAILQL_GET_LOGS_NUDGE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RAILQL_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_FREE_PLAN_DEFAULT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_HOBBY_PLAN_DEFAULT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RBS_PRO_PLAN_DEFAULT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -36215,6 +36520,12 @@
           },
           {
             "name": "RESTRICTED_SOURCE_REUSE_ENFORCE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RESTRICTED_WORKSPACE_API_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -36299,6 +36610,12 @@
           },
           {
             "name": "STRIPE_WEBHOOK_DISPUTE_CANCELLATION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -43740,6 +44057,16 @@
                   }
                 },
                 "defaultValue": null
+              },
+              {
+                "name": "readOnly",
+                "description": "Get the bucket's read-only credentials instead: a second key that reads and lists objects and is refused every write and delete. The list is empty when the bucket has none; bucketCredentialsReset with readOnly creates them.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                },
+                "defaultValue": null
               }
             ],
             "type": {
@@ -43764,7 +44091,7 @@
           },
           {
             "name": "buildLogs",
-            "description": "Fetch logs for a build",
+            "description": "Fetch logs for a build. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `build_logs{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "deploymentId",
@@ -44169,6 +44496,59 @@
             "deprecationReason": null
           },
           {
+            "name": "cloudAgentOutputNames",
+            "description": "The names of a chat's outputs, each turn that put something out, as cloudAgentOutputName gave them. Requires permission to manage the agent.",
+            "args": [
+              {
+                "name": "cloudAgentId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "ID",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "sessionId",
+                "description": "The harness's session id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "CloudAgentOutputName",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "cloudAgentTask",
             "description": "Read a task turn without waking the VM: the latest on the agent/session, or taskId's.",
             "args": [
@@ -44534,6 +44914,16 @@
                 "defaultValue": null
               },
               {
+                "name": "readOnly",
+                "description": "Report the change to the cluster's read-only credential that `databasePasswordReset` started with `readOnly`, instead of the password rotation.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
                 "name": "serviceId",
                 "description": null,
                 "type": {
@@ -44731,7 +45121,7 @@
           },
           {
             "name": "deploymentLogs",
-            "description": "Fetch logs for a deployment",
+            "description": "Fetch logs for a deployment. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `logs{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "deploymentId",
@@ -45019,7 +45409,7 @@
           },
           {
             "name": "dnsQueryLogs",
-            "description": "Fetch individual DNS query logs for an environment",
+            "description": "Fetch individual DNS query logs for an environment. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `dns{service=api}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -45579,7 +45969,7 @@
           },
           {
             "name": "environmentLogs",
-            "description": "Fetch logs for a project environment. Build logs are excluded unless a snapshot ID is explicitly provided in the filter",
+            "description": "Fetch logs for a project environment. Build logs are excluded unless a snapshot ID is explicitly provided in the filter. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `logs{service=api level=error}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -46503,7 +46893,7 @@
           },
           {
             "name": "httpDurationMetrics",
-            "description": "Get HTTP request duration metrics for a service (avg, p50, p90, p95, p99)",
+            "description": "Get HTTP request duration metrics for a service (avg, p50, p90, p95, p99). Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `http{service=api} rollup histogram(total_duration) | p95`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "endDate",
@@ -46616,7 +47006,7 @@
           },
           {
             "name": "httpLogs",
-            "description": "Fetch HTTP logs for a deployment",
+            "description": "Fetch HTTP logs for a deployment. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `http{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -46725,7 +47115,7 @@
           },
           {
             "name": "httpMetrics",
-            "description": "Get HTTP request metrics for a service",
+            "description": "Get HTTP request metrics for a service. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `http{service=api} rollup count`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "endDate",
@@ -46838,7 +47228,7 @@
           },
           {
             "name": "httpMetricsGroupedByStatus",
-            "description": "Get HTTP request metrics for a service, grouped by status code",
+            "description": "Get HTTP request metrics for a service, grouped by status code. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `http{service=api} rollup count by http_status`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "endDate",
@@ -47023,7 +47413,7 @@
           },
           {
             "name": "metrics",
-            "description": "Get metrics for a project, environment, and service",
+            "description": "Get metrics for a project, environment, and service. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `metric railway.cpu.time{service=api} | sum | rate`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "averagingWindowSeconds",
@@ -47282,7 +47672,7 @@
           },
           {
             "name": "networkFlowLogs",
-            "description": "Fetch individual network flow logs for an environment",
+            "description": "Fetch individual network flow logs for an environment. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `flows{service=api}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -48702,7 +49092,7 @@
           },
           {
             "name": "railqlQuery",
-            "description": "Evaluates a RailQL expression over exactly one of an environment or a workspace. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A caller without RailQL gets `RAILQL_NOT_ENABLED`",
+            "description": "Evaluates a RailQL expression over exactly one of an environment or a workspace. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A workspace's usage needs the agent dashboard; a caller without it gets `RAILQL_NOT_ENABLED`",
             "args": [
               {
                 "name": "endDate",
@@ -50674,7 +51064,7 @@
           },
           {
             "name": "trace",
-            "description": "The spans of one trace, oldest first. Only spans belonging to the environment are returned",
+            "description": "The spans of one trace, oldest first. Only spans belonging to the environment are returned. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `spans{trace_id=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "environmentId",
@@ -50737,7 +51127,7 @@
           },
           {
             "name": "traces",
-            "description": "Traces of an environment with at least one span matching the filter, newest first",
+            "description": "Traces of an environment with at least one span matching the filter, newest first. Prefer `railqlQuery` (RailQL), which reads the same data with filtering, aggregation and paging: pass the environment's `environmentId` and a query such as `traces{service=api}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "endDate",
@@ -59456,6 +59846,18 @@
             "deprecationReason": null
           },
           {
+            "name": "name",
+            "description": "Unique among the environment's live sandboxes. Null when unnamed.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "networkIsolation",
             "description": null,
             "args": [],
@@ -59629,6 +60031,16 @@
           {
             "name": "image",
             "description": "Boot from an image in an external registry (e.g. python:3.12-slim). Mutually exclusive with template and sourceSandboxId.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "The sandbox's name: 1 to 63 letters, digits, dots, dashes or underscores, starting with a letter or digit. Unique among the environment's live sandboxes; a taken name is refused.",
             "type": {
               "kind": "SCALAR",
               "name": "String",
@@ -59971,6 +60383,95 @@
             "deprecationReason": null
           }
         ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "SandboxForkInput",
+        "description": null,
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "count",
+            "description": "How many copies, 1 to 10. Defaults to 1. Refused when the plan's running sandboxes have no room for them all.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "environmentId",
+            "description": null,
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "idempotencyKey",
+            "description": "Retrying with the same key returns the same sandboxes and never forks again. The same key with a different request is refused with IDEMPOTENCY_CONFLICT. Kept for 24 hours.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "idleTimeoutMinutes",
+            "description": "Minutes of inactivity before each copy is destroyed. Any value <= 0 means never idle out (plan-gated). Defaults to the plan's default idle timeout.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "name",
+            "description": "One copy is named this; several are named <name>-1 to <name>-<count>. 1 to 63 letters, digits, dots, dashes or underscores, starting with a letter or digit, derived names included. Defaults to <source name or short id>-fork-<n>, free in the environment. A taken or invalid name refuses the whole call before anything is copied.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "resources",
+            "description": "CPU and memory for every copy. Each omitted or null field uses the workspace's sandbox default.",
+            "type": {
+              "kind": "INPUT_OBJECT",
+              "name": "SandboxResourcesInput",
+              "ofType": null
+            },
+            "defaultValue": null
+          },
+          {
+            "name": "sandboxId",
+            "description": "The running sandbox to fork, in this environment.",
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "defaultValue": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
         "possibleTypes": null
       },
       {
@@ -65631,7 +66132,7 @@
         "fields": [
           {
             "name": "buildLogs",
-            "description": "Stream logs for a build",
+            "description": "Stream logs for a build. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `build_logs{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "deploymentId",
@@ -65783,7 +66284,7 @@
           },
           {
             "name": "deploymentLogs",
-            "description": "Stream logs for a deployment",
+            "description": "Stream logs for a deployment. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `logs{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "deploymentId",
@@ -65842,7 +66343,7 @@
           },
           {
             "name": "dnsQueryLogs",
-            "description": "Stream individual DNS query logs for an environment",
+            "description": "Stream individual DNS query logs for an environment. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `dns{service=api}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -65961,7 +66462,7 @@
           },
           {
             "name": "environmentLogs",
-            "description": "Stream logs for a project environment",
+            "description": "Stream logs for a project environment. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `logs{service=api level=error}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -66091,7 +66592,7 @@
           },
           {
             "name": "httpLogs",
-            "description": "Stream HTTP logs for a deployment",
+            "description": "Stream HTTP logs for a deployment. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `http{deployment=<id>}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
@@ -66190,7 +66691,7 @@
           },
           {
             "name": "networkFlowLogs",
-            "description": "Stream network flow logs for an environment",
+            "description": "Stream network flow logs for an environment. Prefer the `railqlRows` subscription (RailQL), which streams the same data with filtering and paging: pass the environment's `environmentId` and a query such as `flows{service=api}`. See https://docs.railway.com/observability/railql",
             "args": [
               {
                 "name": "afterDate",
