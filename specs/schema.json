@@ -1019,12 +1019,6 @@
             "deprecationReason": null
           },
           {
-            "name": "SANDBOX_TOOLS",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "TRACING",
             "description": null,
             "isDeprecated": false,
@@ -1186,6 +1180,18 @@
             "deprecationReason": null
           },
           {
+            "name": "DEPLOYMENT_RETENTION_ARCHIVE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DEPLOYMENT_RETENTION_SEED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "DEPLOY_SUPERSEDE_ON_PUSH",
             "description": null,
             "isDeprecated": false,
@@ -1241,6 +1247,18 @@
           },
           {
             "name": "ENVIRONMENT_PATCH_PRUNE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "GEMINI_DECISIONS_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "INBOUND_HOOKS_RECEIVER",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1390,6 +1408,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RAILQL_HIDE_OLD_MCP_TOOLS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RAILQL_ROLLOUT",
             "description": null,
             "isDeprecated": false,
@@ -1516,12 +1540,6 @@
             "deprecationReason": null
           },
           {
-            "name": "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "TRIAL_RELAY_MODEL_ALLOWLIST_KILLSWITCH",
             "description": null,
             "isDeprecated": false,
@@ -1594,6 +1612,12 @@
         "enumValues": [
           {
             "name": "BUCKET_FORKS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "INBOUND_HOOKS",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -17175,6 +17199,18 @@
                 "kind": "SCALAR",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "stagingLane",
+            "description": "Whose staged changes these are: null for the environment's own, `agent:<id>` for a chat's.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -36558,6 +36594,18 @@
             "deprecationReason": null
           },
           {
+            "name": "DEPLOYMENT_RETENTION_ARCHIVE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DEPLOYMENT_RETENTION_SEED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "DEPLOY_SUPERSEDE_ON_PUSH",
             "description": null,
             "isDeprecated": false,
@@ -36613,6 +36661,18 @@
           },
           {
             "name": "ENVIRONMENT_PATCH_PRUNE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "GEMINI_DECISIONS_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "INBOUND_HOOKS_RECEIVER",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -36762,6 +36822,12 @@
             "deprecationReason": null
           },
           {
+            "name": "RAILQL_HIDE_OLD_MCP_TOOLS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "RAILQL_ROLLOUT",
             "description": null,
             "isDeprecated": false,
@@ -36883,12 +36949,6 @@
           },
           {
             "name": "STRIPE_WEBHOOK_DISPUTE_CANCELLATION",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "SUSPICIOUS_ACTIVITY_LOCK_ENFORCE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -61413,6 +61473,22 @@
             "deprecationReason": null
           },
           {
+            "name": "livenessEnabled",
+            "description": "Whether liveness checks run for this service: it has the LIVENESS_CHECKS flag or the LIVENESS_DEFAULT_ON rollout covers it.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Boolean",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "name",
             "description": null,
             "args": [],
@@ -66836,6 +66912,26 @@
             "name": "environmentStagedPatch",
             "description": "Subscribe to updates for the staged patch for a single environment.",
             "args": [
+              {
+                "name": "chatId",
+                "description": "The caller's open canvas chat: its own staged changes, when it has a lane.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "cloudAgentId",
+                "description": "A chat's cloud agent: its own staged changes, when it has a lane.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null
+              },
               {
                 "name": "environmentId",
                 "description": null,
