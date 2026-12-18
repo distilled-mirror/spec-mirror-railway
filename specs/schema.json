@@ -1007,6 +1007,12 @@
             "deprecationReason": null
           },
           {
+            "name": "MCP_APPS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "PRIORITY_BOARDING",
             "description": null,
             "isDeprecated": false,
@@ -1032,6 +1038,12 @@
           },
           {
             "name": "TRACING",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "USAGE_RAILQL",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -1571,6 +1583,12 @@
           },
           {
             "name": "UPDATED_VM_QUERIES",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "USAGE_RAILQL_ROLLOUT",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -12295,7 +12313,7 @@
           },
           {
             "name": "readOnly",
-            "description": "Act on the database's read-only credential (the `READONLY_` variables) instead of the read and write one: adds it where the database has none, and gives it a new password where it has one. Either way the database redeploys; an HA cluster restarts its members one at a time and the call returns before that ends (`rotationInProgress`).",
+            "description": "Act on the database's read-only credential (the `READONLY_` variables) instead of the read and write one: adds it where the database has none, and gives it a new password where it has one. PostgreSQL, and MySQL outside a cluster. A PostgreSQL database redeploys either way; an HA cluster restarts its members one at a time and the call returns before that ends (`rotationInProgress`). A MySQL database gets the user while it runs: adding restarts nothing, and a new password redeploys the database and the services that reference it.",
             "type": {
               "kind": "SCALAR",
               "name": "Boolean",
@@ -37082,6 +37100,12 @@
             "deprecationReason": null
           },
           {
+            "name": "USAGE_RAILQL_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "USAGE_SETTLED_DAY_CACHE",
             "description": null,
             "isDeprecated": false,
@@ -49541,7 +49565,7 @@
           },
           {
             "name": "railqlQuery",
-            "description": "Evaluates a RailQL expression over exactly one of an environment or a workspace. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A workspace's usage needs the agent dashboard; a caller without it gets `RAILQL_NOT_ENABLED`",
+            "description": "Evaluates a RailQL expression over exactly one of an environment or a workspace. A query that fails to compile, resolve or run is an error with `extensions.code` `RAILQL_QUERY_ERROR` and its problems in `extensions.diagnostics`, each shaped like `RailqlDiagnostic`. A workspace's usage is not open to every account yet; a caller without it gets `RAILQL_NOT_ENABLED`",
             "args": [
               {
                 "name": "endDate",
