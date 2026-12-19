@@ -12313,7 +12313,7 @@
           },
           {
             "name": "readOnly",
-            "description": "Act on the database's read-only credential (the `READONLY_` variables) instead of the read and write one: adds it where the database has none, and gives it a new password where it has one. PostgreSQL, and MySQL outside a cluster. A PostgreSQL database redeploys either way; an HA cluster restarts its members one at a time and the call returns before that ends (`rotationInProgress`). A MySQL database gets the user while it runs: adding restarts nothing, and a new password redeploys the database and the services that reference it.",
+            "description": "Act on the database's read-only credential (the `READONLY_` variables) instead of the read and write one: adds it where the database has none, and gives it a new password where it has one. PostgreSQL and MySQL. A PostgreSQL database redeploys either way; a PostgreSQL HA cluster restarts its members one at a time and the call returns before that ends (`rotationInProgress`). A MySQL database, cluster or not, gets the user while it runs and does not restart; a new password redeploys the services that reference it.",
             "type": {
               "kind": "SCALAR",
               "name": "Boolean",
@@ -63284,8 +63284,8 @@
               "name": "Int",
               "ofType": null
             },
-            "isDeprecated": false,
-            "deprecationReason": null
+            "isDeprecated": true,
+            "deprecationReason": "Use multiRegionConfig instead. Read it from Environment.config under services.<serviceId>.deploy.multiRegionConfig, which holds the replica count for each region."
           },
           {
             "name": "overlapSeconds",
