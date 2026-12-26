@@ -1174,6 +1174,12 @@
             "deprecationReason": null
           },
           {
+            "name": "CVE_SHADOW_READS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "DEFAULT_USAGE_ALERTS",
             "description": null,
             "isDeprecated": false,
@@ -5652,6 +5658,30 @@
                 "name": "CloudAgentStatus",
                 "kind": "ENUM",
                 "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "tempVolumes",
+            "description": "Temporary volumes attached to this cloud agent. Empty for personal agents owned by another member.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "SandboxTempVolume",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
               }
             },
             "isDeprecated": false,
@@ -23706,6 +23736,65 @@
             "deprecationReason": null
           },
           {
+            "name": "cloudAgentTempVolumePromote",
+            "description": "Promote a cloud agent temporary volume at mountPath into an independent, unattached permanent project volume in the same environment and region. Crash-consistent copy; the cloud agent and its temporary volume stay intact, and the promoted volume becomes visible under ordinary project and environment permissions and is billed separately.",
+            "args": [
+              {
+                "name": "cloudAgentId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "ID",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "environmentId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "ID",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "mountPath",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Volume",
+                "kind": "OBJECT",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "cloudAgentUnarchive",
             "description": "Restore an archived cloud agent. Requires permission to manage the agent.",
             "args": [
@@ -28353,6 +28442,65 @@
               "kind": "OBJECT",
               "name": "Sandbox",
               "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "sandboxTempVolumePromote",
+            "description": "Promote a sandbox temporary volume at mountPath into an independent, unattached permanent project volume in the same environment and region. Crash-consistent copy; the sandbox and its temporary volume stay intact, and the promoted volume becomes visible under ordinary project and environment permissions and is billed separately.",
+            "args": [
+              {
+                "name": "environmentId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "mountPath",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              },
+              {
+                "name": "sandboxId",
+                "description": null,
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null
+              }
+            ],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "Volume",
+                "kind": "OBJECT",
+                "ofType": null
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -36681,6 +36829,12 @@
           },
           {
             "name": "CTRD_IMAGE_STORE_ROLLOUT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CVE_SHADOW_READS",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -60536,6 +60690,30 @@
             },
             "isDeprecated": false,
             "deprecationReason": null
+          },
+          {
+            "name": "tempVolumes",
+            "description": "Temporary volumes attached to this sandbox.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": null,
+                "kind": "LIST",
+                "ofType": {
+                  "name": null,
+                  "kind": "NON_NULL",
+                  "ofType": {
+                    "name": "SandboxTempVolume",
+                    "kind": "OBJECT",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
           }
         ],
         "inputFields": null,
@@ -61427,6 +61605,61 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "SandboxTempVolume",
+        "description": "One temporary volume attached to a sandbox or cloud agent.",
+        "fields": [
+          {
+            "name": "mountPath",
+            "description": "Absolute mount path inside the sandbox or cloud agent.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "String",
+                "kind": "SCALAR",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "sizeMb",
+            "description": "Declared size in decimal MB for a fresh temporary volume. Null for forked temporary volumes whose capacity is resolved on demand.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "state",
+            "description": "Current lifecycle state of the temporary volume.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "name": "SandboxTempVolumeState",
+                "kind": "ENUM",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "INPUT_OBJECT",
         "name": "SandboxTempVolumeInput",
         "description": "A temporary RBS volume mounted into the sandbox for its lifetime. Specify mountPath and exactly one of sizeMb or forkOfVolumeId.",
@@ -61469,6 +61702,53 @@
         ],
         "interfaces": null,
         "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "SandboxTempVolumeState",
+        "description": "Lifecycle state of a temporary volume attached to a sandbox.",
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "DELETED",
+            "description": "The temporary volume has been deleted.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETING",
+            "description": "The temporary volume is being deleted.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PROMOTING",
+            "description": "A copy of the temporary volume is currently being promoted to a permanent project volume.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PROVISIONING",
+            "description": "The temporary volume is being provisioned.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "READY",
+            "description": "The temporary volume is ready and mounted.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UNKNOWN",
+            "description": "The temporary volume's current state could not be read.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
         "possibleTypes": null
       },
       {
